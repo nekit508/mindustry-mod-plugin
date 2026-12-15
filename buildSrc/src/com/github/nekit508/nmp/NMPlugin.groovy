@@ -8,8 +8,11 @@ import com.github.nekit508.nmp.extensions.NMPluginToolsExtension
 import com.github.nekit508.nmp.lib.ScheduledActionsList
 import groovy.json.JsonSlurper
 import org.gradle.api.GradleException
+import org.gradle.api.NamedDomainObjectProvider
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.artifacts.Configuration
+import org.gradle.api.artifacts.DependencyScopeConfiguration
 import org.gradle.api.file.RegularFile
 import org.gradle.api.plugins.UnknownPluginException
 import org.gradle.api.provider.Property
@@ -17,10 +20,11 @@ import org.gradle.api.provider.Property
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Initialisation - properties and tasks creation <br>
- * Settings - properties configuration <br>
- * Configuration - tasks configuration <br>
- */
+ * Contract: <br>
+ * - Initialisation - properties and tasks creation <br>
+ * - Settings - properties configuration, they are should be immutable after this step <br>
+ * - Configuration - tasks configuration <br>
+ **/
 class NMPlugin implements Plugin<Project> {
     final Set<Project> evaluatedProjects = new LinkedHashSet<>()
     protected Property<Boolean> offlineMode
