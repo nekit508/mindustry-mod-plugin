@@ -14,7 +14,6 @@ allprojects.each { project ->
 }
 
 group = modGroup
-var isLib = true
 
 apply plugin: NMPlugin
 apply plugin: "java-library"
@@ -22,7 +21,6 @@ apply plugin: "maven-publish"
 
 nmp.core project, "core"
 nmp.entityAnno project, "eanno", core, false
-// nmp.mmcAnno project, "mmcAnno", core
 
 core.with {
     core.configureTasks {
@@ -54,14 +52,3 @@ eanno.with {
         entityAnnoVersion.set prop("entityAnnoVersion") as String
     }
 }
-
-// TODO AP argument does not works
-/*mmcAnno.settings {
-    mmcVersion.set "v2.0.3b"
-}
-
-mmcAnno.configure {
-    genericInit()
-
-    classPrefix.set "TM"
-}*/

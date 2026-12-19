@@ -32,5 +32,10 @@ abstract class NMPluginToolsExtension extends NMPluginExtension implements Proje
         nmp.initialisation {
             project.tasks.create "nmptRunTools", RunToolsTask, this
         }
+
+        nmp.configuration {
+            project.parent.tasks.compileJava.dependsOn project.tasks.nmptRunTools
+            project.parent.tasks.processResources.dependsOn project.tasks.nmptRunTools
+        }
     }
 }

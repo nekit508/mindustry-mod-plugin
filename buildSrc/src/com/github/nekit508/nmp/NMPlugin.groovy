@@ -21,8 +21,8 @@ import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Contract: <br>
- * - Initialisation - properties and tasks creation <br>
- * - Settings - properties configuration, they are should be immutable after this step <br>
+ * - Settings - properties configuration <br>
+ * - Initialisation - tasks creation, they are should be immutable after this step <br>
  * - Configuration - tasks configuration <br>
  **/
 class NMPlugin implements Plugin<Project> {
