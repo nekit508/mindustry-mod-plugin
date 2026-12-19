@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenLocal()
+        maven { url "https://jitpack.io" }
+    }
+}
+
+plugins {
+    id "com.github.nekit508.mindustry-mod-plugin.settings" version "v0.8.0"
+}

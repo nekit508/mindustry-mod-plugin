@@ -1,6 +1,8 @@
 var jitpack = Boolean.parseBoolean(System.getenv("JITPACK") ?: "false")
 ext.isJitpackBuild = jitpack
 
+rootProject.group = "com.github.nekit508"
+
 def configureProjectData(Project p, boolean isJitpackBuild) {
     // setup version and group for jitpack
     // otherwise configure it for local building and publishing
@@ -34,7 +36,7 @@ def configureProjectData(Project p, boolean isJitpackBuild) {
         p.group = forcedGroup
     }
 
-    p.logger.lifecycle "'$isJitpackBuild' '$p.version' '$p.group' $p"
+    p.logger.lifecycle "Building ${isJitpackBuild ? "jitpack" : "local"} '$p.group:$p.version'"
 }
 
 configureProjectData rootProject, isJitpackBuild
@@ -49,5 +51,3 @@ allprojects.each {Project p ->
         mavenLocal()
     }
 }
-
-project.copy {}

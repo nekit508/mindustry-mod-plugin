@@ -1,0 +1,35 @@
+plugins {
+    id "groovy"
+    id "java-gradle-plugin"
+    id "maven-publish"
+}
+
+gradlePlugin {
+    plugins {
+        NModPlugin {
+            id = "com.github.nekit508.nmp"
+            implementationClass = "com.github.nekit508.nmp.NMPlugin"
+            println "plugin id: $id version: $version"
+
+        }
+        NModSettingsPlugin {
+            id = "com.github.nekit508.nmp.settings"
+            implementationClass = "com.github.nekit508.nmp.NMPSettings"
+            println "settings id: $id version: $version"
+        }
+    }
+}
+
+afterEvaluate {
+    publishing.publications.withType(MavenPublication).each { pub ->
+        logger.lifecycle "Published: ${pub.name} -> ${pub.groupId}:${pub.artifactId}:${pub.version}"
+    }
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+sourceSets.main.groovy.srcDirs = ["src"]
+sourceSets.main.java.srcDirs = ["src"]

@@ -14,10 +14,4 @@ if (jitpack) {
     rootProject.name = "mindustry-mod-plugin"
 }
 
-include ":dummyPlugin"
-
-include ":test"
-project(":test").name = modName
-
-include "$modName:annotations"
-include "$modName:tools"
+include "plugin"

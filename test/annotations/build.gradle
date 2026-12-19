@@ -1,9 +1,0 @@
-nmp.anno project, "anno", nmp.project.core
-
-anno.with {
-    configureTasks {
-        nmpaGenerateProcessorsFile {
-            triggerString.set "@AnnotationProcessor"
-        }
-    }
-}
